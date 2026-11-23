@@ -1797,3 +1797,88 @@ ul {
     padding: 1.5rem;
   }
 }
+
+/* ==========================================================================
+   Geo-Aware Pricing Enhancements (Region Badge, Sibling Pill, Active Table Col)
+   ========================================================================== */
+.region-detect-bar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.9rem;
+  padding: 0.42rem 1rem;
+  border-radius: var(--radius-full);
+  background: var(--gold-50);
+  border: 1px solid var(--gold-300);
+  color: var(--emerald-950);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.region-mode-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--emerald-900);
+  color: var(--gold-200);
+  padding: 0.16rem 0.55rem;
+  border-radius: var(--radius-full);
+}
+
+.currency-switcher {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.price-sibling-pill {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.65rem;
+  padding: 0.32rem 0.68rem;
+  border-radius: var(--radius-sm);
+  background: var(--emerald-50);
+  border: 1px solid var(--border-emerald);
+  font-size: 0.8rem;
+  color: var(--emerald-900);
+  font-weight: 600;
+}
+
+.sibling-save-tag {
+  background: var(--gold-400);
+  color: var(--emerald-950);
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 0.1rem 0.42rem;
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+}
+
+.data-table th.region-col-active {
+  background: linear-gradient(135deg, var(--gold-500) 0%, var(--gold-600) 100%);
+  color: var(--emerald-950);
+}
+
+.data-table td.region-col-active {
+  background-color: #ecfdf5 !important;
+  color: var(--emerald-950);
+  font-weight: 700;
+  border-left: 2px solid var(--emerald-600);
+  border-right: 2px solid var(--emerald-600);
+}
+
+.table-sub-price {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--ink-500);
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.data-table td.region-col-active .table-sub-price {
+  color: var(--emerald-800);
+}

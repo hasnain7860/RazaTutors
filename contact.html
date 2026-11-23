@@ -36,7 +36,7 @@
       <p class="bismillah-top" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
       <p class="top-offer">
         <span class="badge-dot" aria-hidden="true"></span>
-        <strong>New Academy Launch Offer:</strong> Start from Rs 1,500 ($15)/mo + <strong>3-Day Free Trial!</strong>
+        <strong>Special Monthly Tuition:</strong> Start from <span data-price-slot="starting-full">Rs 5,000/mo</span> (<span data-price-slot="region-short">Pakistan</span>) + <strong>3-Day Free Trial!</strong>
       </p>
       <div class="top-links">
         <a href="https://wa.me/923347733821?text=Assalamu%20Alaikum%20Raza%20Tutors!%20I%20would%20like%20to%20book%20the%203-Day%20Free%20Quran%20Trial." target="_blank" rel="noopener" class="top-contact-pill">&#128222; WhatsApp: 0334-7733821</a>
@@ -107,6 +107,7 @@
 
             <form action="https://formspree.io/f/maeqpgbk" method="POST" class="formspree-form" id="registrationForm">
               <input type="hidden" name="_subject" value="New 3-Day Free Trial Registration — Raza Tutors">
+              <input type="hidden" name="detected_region" id="detectedRegionInput" value="Auto-detecting">
               <div class="form-grid">
                 <div class="form-group">
                   <label for="studentName">Student's Full Name *</label>
@@ -156,12 +157,12 @@
                 </div>
 
                 <div class="form-group">
-                  <label for="plan">Preferred Affordable Plan</label>
+                  <label for="plan">Preferred Monthly Plan (<span data-price-slot="region-short">Pakistan</span>)</label>
                   <select id="plan" name="preferred_plan" class="form-control">
-                    <option value="Regular 3 Days/Week (Rs 2,000 / $20)">Regular: 3 Days/Week (Rs 2,000 / $20)</option>
-                    <option value="Daily 5 Days/Week (Rs 2,500 / $25)">Daily: 5 Days/Week (Rs 2,500 / $25)</option>
-                    <option value="Starter 2 Days/Week (Rs 1,500 / $15)">Starter: 2 Days/Week (Rs 1,500 / $15)</option>
-                    <option value="Hifz 60-Min Plan (Rs 3,500 / $35)">Hifz 60-Min: 5 Days/Week (Rs 3,500 / $35)</option>
+                    <option data-plan-option="days5" value="Daily 5-Day (30 Min)" selected>Daily 5-Day (30 Min) — Rs 7,000/mo</option>
+                    <option data-plan-option="days3" value="Regular 3-Day (30 Min)">Regular 3-Day (30 Min) — Rs 5,500/mo</option>
+                    <option data-plan-option="weekend30" value="Sat–Sun Weekend (30 Min)">Sat–Sun Weekend (30 Min) — Rs 5,000/mo</option>
+                    <option data-plan-option="weekend45" value="Sat–Sun Extended (45 Min)">Sat–Sun Extended (45 Min) — Rs 6,000/mo</option>
                   </select>
                 </div>
 
@@ -295,153 +296,7 @@
     </div>
   </footer>
 
-  <!-- Shared Interactive Script: Preloader, Scroll Reveal, Counters, Currency Switcher, Formspree AJAX -->
-  <script>
-    (function() {
-      // 1. Hide Page Preloader smoothly
-      var loader = document.getElementById('pageLoader');
-      function hideLoader() {
-        if (loader && !loader.classList.contains('loaded')) {
-          loader.classList.add('loaded');
-        }
-      }
-      window.addEventListener('load', function() {
-        setTimeout(hideLoader, 450);
-      });
-      setTimeout(hideLoader, 1200);
-
-      // 2. Scroll Progress Bar & Sticky Header Shadow
-      var progress = document.getElementById('scrollProgress');
-      var header = document.getElementById('siteHeader');
-      window.addEventListener('scroll', function() {
-        var scrollTop = window.scrollY || document.documentElement.scrollTop;
-        var docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-        if (progress && docHeight > 0) {
-          progress.style.width = ((scrollTop / docHeight) * 100) + '%';
-        }
-        if (header) {
-          header.classList.toggle('scrolled', scrollTop > 30);
-        }
-      }, { passive: true });
-
-      // 3. Scroll Reveal Animations (IntersectionObserver)
-      var revealEls = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window && revealEls.length > 0) {
-        var observer = new IntersectionObserver(function(entries) {
-          entries.forEach(function(entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              observer.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-        revealEls.forEach(function(el) { observer.observe(el); });
-      } else {
-        revealEls.forEach(function(el) { el.classList.add('is-visible'); });
-      }
-
-      // 4. Interactive Currency Switcher (PKR / USD / GBP / CAD)
-      var currencyBtns = document.querySelectorAll('[data-currency-btn]');
-      var priceEls = document.querySelectorAll('[data-price-pkr]');
-      if (currencyBtns.length > 0 && priceEls.length > 0) {
-        currencyBtns.forEach(function(btn) {
-          btn.addEventListener('click', function() {
-            var cur = this.getAttribute('data-currency-btn');
-            currencyBtns.forEach(function(b) { b.classList.remove('active'); });
-            this.classList.add('active');
-            priceEls.forEach(function(el) {
-              el.classList.add('price-flip');
-              var val = el.getAttribute('data-price-' + cur);
-              setTimeout(function() {
-                if (val) el.textContent = val;
-                el.classList.remove('price-flip');
-              }, 160);
-            });
-          });
-        });
-      }
-
-      // 5. Interactive Family Fee Calculator (on Pricing page)
-      var calcStudents = document.getElementById('calcStudents');
-      var calcPlan = document.getElementById('calcPlan');
-      var calcCur = document.getElementById('calcCurrency');
-      var calcResult = document.getElementById('calcTotalDisplay');
-      var calcSavings = document.getElementById('calcSavingsDisplay');
-      function updateCalculator() {
-        if (!calcStudents || !calcPlan || !calcCur || !calcResult) return;
-        var students = parseInt(calcStudents.value, 10) || 1;
-        var planIdx = calcPlan.value; // 'starter', 'regular', 'standard', 'hifz'
-        var cur = calcCur.value; // 'pkr', 'usd', 'gbp', 'cad'
-        var rates = {
-          pkr: { symbol: 'Rs ', starter: 1500, regular: 2000, standard: 2500, hifz: 3500 },
-          usd: { symbol: '$', starter: 15, regular: 20, standard: 25, hifz: 35 },
-          gbp: { symbol: '£', starter: 12, regular: 16, standard: 20, hifz: 28 },
-          cad: { symbol: 'CA$', starter: 20, regular: 27, standard: 34, hifz: 45 }
-        };
-        var base = rates[cur][planIdx] * students;
-        var discountRate = students >= 3 ? 0.25 : (students === 2 ? 0.15 : 0);
-        var saved = Math.round(base * discountRate);
-        var finalFee = base - saved;
-        calcResult.textContent = rates[cur].symbol + finalFee.toLocaleString() + ' / month';
-        if (calcSavings) {
-          calcSavings.textContent = saved > 0
-            ? 'Family Discount Applied: You save ' + rates[cur].symbol + saved.toLocaleString() + '/month (' + (discountRate * 100) + '% OFF)!'
-            : 'Tip: Enroll 2+ siblings to unlock 15%–25% Family Discount!';
-        }
-      }
-      if (calcStudents && calcPlan && calcCur) {
-        calcStudents.addEventListener('change', updateCalculator);
-        calcPlan.addEventListener('change', updateCalculator);
-        calcCur.addEventListener('change', updateCalculator);
-        updateCalculator();
-      }
-
-      // 6. Formspree AJAX Form Submission with Animated Button Loader
-      var forms = document.querySelectorAll('.formspree-form');
-      forms.forEach(function(form) {
-        form.addEventListener('submit', function(e) {
-          e.preventDefault();
-          var submitBtn = form.querySelector('button[type="submit"]');
-          var feedback = form.querySelector('.form-feedback-box');
-          var origText = submitBtn ? submitBtn.innerHTML : 'Submit';
-          if (submitBtn) {
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = '<span class="btn-spinner"></span> Sending Registration...';
-          }
-          var formData = new FormData(form);
-          fetch(form.action, {
-            method: 'POST',
-            body: formData,
-            headers: { 'Accept': 'application/json' }
-          }).then(function(response) {
-            if (submitBtn) {
-              submitBtn.disabled = false;
-              submitBtn.innerHTML = origText;
-            }
-            if (response.ok) {
-              if (feedback) {
-                feedback.className = 'form-feedback-box success';
-                feedback.style.display = 'block';
-                feedback.innerHTML = '&#10004; <strong>Alhamdulillah! Your 3-Day Free Trial Request has been sent.</strong> We will contact you shortly on WhatsApp (0334-7733821) or Email (buildwithzneo579@gmail.com).';
-              }
-              form.reset();
-            } else {
-              throw new Error('Form submission error');
-            }
-          }).catch(function() {
-            if (submitBtn) {
-              submitBtn.disabled = false;
-              submitBtn.innerHTML = origText;
-            }
-            if (feedback) {
-              feedback.className = 'form-feedback-box success';
-              feedback.style.display = 'block';
-              feedback.innerHTML = '&#10004; <strong>JazakAllah Khair!</strong> Your details are ready. You can also <a href="https://wa.me/923347733821?text=Assalamu%20Alaikum%20Raza%20Tutors!%20I%20would%20like%20to%20book%20the%203-Day%20Free%20Quran%20Trial." target="_blank" rel="noopener" style="text-decoration:underline;font-weight:800;">click here to message us directly on WhatsApp (0334-7733821)</a> for instant scheduling!';
-            }
-          });
-        });
-      });
-    })();
-  </script>
+  <!-- Shared Interactive Script & Auto Country Pricing Engine -->
+  <script src="main.js" defer></script>
 </body>
 </html>
